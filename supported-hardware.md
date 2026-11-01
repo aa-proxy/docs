@@ -89,6 +89,12 @@ AAWireless 1 was sold in two hardware revisions: the newer **CS317** and the old
 ::: danger
 Flashing aa-proxy will void your warranty, and at this moment there's no way to restore the original firmware.
 :::
+::: danger Bluetooth compatibility notice
+
+Several hardware revisions of the AAW1-CS307 are known to exist. If your Wi-Fi works but Bluetooth does not, please report the issue and include your board revision if possible.
+
+There may be a hardware-specific configuration workaround available. Your feedback will help us identify the affected revisions and find a solution.
+:::
 ::: info
 The CS307 revision has its own image (`aaw1-cs307-sdcard.img`). The first CS307 release (v1.1.0) has a known issue: after changing any setting in the WebUI and rebooting, the Wi-Fi AP may no longer appear. This is fixed in the next release (see [aa-proxy-rs#141](https://github.com/aa-proxy/aa-proxy-rs/issues/141)).
 
