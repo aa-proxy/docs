@@ -73,6 +73,16 @@ It might sound odd, but **many strange behaviors** — freezes, partial boots, o
 
 Try using a **different SD card** to eliminate this variable.
 
+Based on user feedback, I've also seen quite a few issues related to flashing SD cards on Windows. Some common things worth checking:
+
+- Avoid connecting the SD card reader through a USB hub. Connect it directly to your computer instead.
+- If you're using **balenaEtcher**, try **Rufus**, or vice versa.
+- Don't assume that a successful flashing process (with no reported errors) guarantees a properly written image. Sometimes simply flashing the image again, or using a different SD card, resolves the issue.
+
+In some cases, the flashing process completes without any errors, yet the resulting SD card turns out to be unusable. Reflashing the same card or using a different one can make all the difference.
+
+And last but not least — I know this might sound almost ridiculously obvious, but trust me, it has happened even to experienced users: **double-check the SD card orientation and make sure it's fully inserted into the slot.** Sometimes simply flipping the card around is all it takes to get everything working. Yes, I've actually received reports of this being the culprit! 😅
+
 ---
 
 ## 🔐 Connecting via SSH
