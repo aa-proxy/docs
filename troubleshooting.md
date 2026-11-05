@@ -133,10 +133,12 @@ If nothing else works, perform a full profile reset:
 - In Android Auto settings → forget your **car profile**  
 - Forget the **car (HU)** Bluetooth profile on the phone  
 - Forget the **phone** profile in the car (HU)  
-- Factory reset **aa-proxy**:
+- Factory reset **aa-proxy** (using WebUI/companion app) or manually:
   ```bash
   rm -rf /var/lib/bluetooth && sync && reboot
   ```
+
+If the above procedure doesn't help, consider trying this [more extensive recovery procedure](https://github.com/aa-proxy/aa-proxy-rs/issues/72#issuecomment-3432468986). I've received feedback that it helped resolve issues that persisted after following the steps above.
 
 ---
 
