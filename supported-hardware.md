@@ -165,24 +165,33 @@ https://github.com/aa-proxy/buildroot/tree/main/tools/aaw
 `aaw1-cs317` takes the `sdcard.img` file, `aaw2b` and `aaw3` take the `images` directory.
 
 ## Carlinkit U2AC "AutoKit"
+![Carlinkit U2AC board](images/hw/carlinkit-u2ac-pcb.webp){width=30%}
 | Feature | Specification |
 |---------|---------------|
+| Firmware | [carlinkit-u2ac-mainline](https://github.com/milouk/carlinkit-u2ac-mainline) (community, by [@milouk](https://github.com/milouk)) |
 | SoC | NXP i.MX6ULL |
-| CPU | 1× Cortex-A7 |
+| CPU | 1× Cortex-A7 @ 900 MHz |
 | RAM | 128 MB |
 | Storage | 16 MB SPI NOR flash |
-| Wi-Fi / Bluetooth | Broadcom BCM4358 (5 GHz Wi-Fi) |
-| Firmware | [carlinkit-u2ac-mainline](https://github.com/milouk/carlinkit-u2ac-mainline) (community, by [@milouk](https://github.com/milouk)) |
+| Wi-Fi | 5 GHz 802.11ac (Broadcom BCM4358) |
+| Bluetooth | Broadcom BCM4358 |
+| USB | 1× USB-C to the car, 1× USB-A host |
+| Power | From the car's USB port |
 
 The Carlinkit U2AC is a cheap wireless CarPlay/Android Auto dongle. Its stock firmware can't run
 aa-proxy-rs, so [carlinkit-u2ac-mainline](https://github.com/milouk/carlinkit-u2ac-mainline) replaces
 it with mainline Linux 7.2 and a small BusyBox system around aa-proxy-rs (static armv7 musl build).
-The vendor's signed U-Boot is left as it is.
+The vendor's signed U-Boot is left as it is. With this firmware the dongle does Android Auto only, no
+CarPlay.
 
 ::: danger
 There is no SD card image and this firmware is not built by the aa-proxy buildroot: it is for people
 comfortable with flashing. Back up the whole flash before you start; an SPI clip is the safety net if
-a kernel write gets interrupted.
+a kernel write gets interrupted. Restoring the stock firmware needs your own full flash backup, a dump
+from another unit won't work.
+
+Only units with the Broadcom BCM4358 are covered, other Carlinkit models and revisions use other
+Wi-Fi chips.
 :::
 
 To get it working:
