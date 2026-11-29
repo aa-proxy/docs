@@ -164,6 +164,39 @@ https://github.com/aa-proxy/buildroot/tree/main/tools/aaw
 
 `aaw1-cs317` takes the `sdcard.img` file, `aaw2b` and `aaw3` take the `images` directory.
 
+## Carlinkit U2AC "AutoKit"
+| Feature | Specification |
+|---------|---------------|
+| SoC | NXP i.MX6ULL |
+| CPU | 1× Cortex-A7 |
+| RAM | 128 MB |
+| Storage | 16 MB SPI NOR flash |
+| Wi-Fi / Bluetooth | Broadcom BCM4358 (5 GHz Wi-Fi) |
+| Firmware | [carlinkit-u2ac-mainline](https://github.com/milouk/carlinkit-u2ac-mainline) (community, by [@milouk](https://github.com/milouk)) |
+
+The Carlinkit U2AC is a cheap wireless CarPlay/Android Auto dongle. Its stock firmware can't run
+aa-proxy-rs, so [carlinkit-u2ac-mainline](https://github.com/milouk/carlinkit-u2ac-mainline) replaces
+it with mainline Linux 7.2 and a small BusyBox system around aa-proxy-rs (static armv7 musl build).
+The vendor's signed U-Boot is left as it is.
+
+::: danger
+There is no SD card image and this firmware is not built by the aa-proxy buildroot: it is for people
+comfortable with flashing. Back up the whole flash before you start; an SPI clip is the safety net if
+a kernel write gets interrupted.
+:::
+
+To get it working:
+1. Root the stock firmware (ludwig-v's custom firmware) and back up the whole flash.
+2. Build the kernel and rootfs with the repo's Docker build, stage the kernel for your unit (the key
+   comes from the unit's own uuid) and flash both, following the repo's runbook.
+3. Pair your phone with the dongle's Bluetooth name.
+
+::: info
+The firmware sets aa-proxy-rs up for head units like the Ford SYNC 3 (legacy USB mode, the longer
+USB waits, the hands-free guard `bt_hfp_guard`). Tested daily with a Ford SYNC 3 and a Pixel 9 on
+Android 17.
+:::
+
 ## Raspberry Pi 4
 ![Raspberry Pi 4](images/hw/rpi4.png){width=50%}
 | Feature | Specification |
