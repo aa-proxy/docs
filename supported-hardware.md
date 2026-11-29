@@ -275,3 +275,28 @@ info by: [@pepelxl](https://github.com/pepelxl)
 | USB | 1 Micro-USB 2.0 OTG, 1 Micro-USB for power |
 | Power | 100 mA (0.5 W) average when idle, 350 mA (1.75 W) maximum under stress (monitor, keyboard and mouse connected) |
 | Dimensions | 65 × 30 × 5 mm |
+
+## Carlinkit U2AC "AutoKit"
+![Carlinkit U2AC board](images/hw/carlinkit-u2ac-pcb.webp){width=30%}
+| Feature | Specification |
+|---------|---------------|
+| Firmware | https://github.com/milouk/carlinkit-u2ac-mainline |
+| SoC | NXP i.MX6ULL |
+| CPU | 1× Cortex-A7 @ 900 MHz |
+| RAM | 128 MB |
+| Storage | 16 MB SPI NOR |
+| Wi-Fi | 5 GHz 802.11ac (Broadcom BCM4358) |
+| Bluetooth | Broadcom BCM4358 |
+| USB | 1× USB-C to the car, 1× USB-A host |
+| Power | From the car's USB port |
+::: danger
+The stock firmware can't run aa-proxy-rs. This board needs the custom mainline Linux firmware linked above, which replaces the vendor firmware (Android Auto only, no CarPlay). Restoring the stock firmware needs your own full flash backup, a dump from another unit won't work. Only units with the Broadcom BCM4358 are covered, other Carlinkit models and revisions use other Wi-Fi chips.
+:::
+::: info
+There's no SD card image. To get it working:
+1. Root the stock firmware (ludwig-v's custom firmware) and back up the whole flash. An SPI clip is the safety net if a kernel write gets interrupted.
+2. Build the kernel and rootfs with the repo's Docker build, stage the kernel for your unit (the key comes from the unit's own uuid) and flash both, following the repo's runbook. The vendor's signed U-Boot is left as it is.
+3. Pair your phone with the dongle's Bluetooth name.
+
+The firmware sets aa-proxy-rs up for head units like the Ford SYNC 3 (legacy USB mode, the longer USB waits, the hands-free guard). Tested daily with a Ford SYNC 3 and a Pixel 9 on Android 17.
+:::
