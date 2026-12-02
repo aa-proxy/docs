@@ -70,8 +70,9 @@ Even though the board supports eMMC, at the moment only SD card booting is suppo
 The image can be written either to a microSD card or to the onboard eMMC; it boots from whichever
 disk it is on, and OTA updates (`.swu`) install on that same disk.
 
-To flash the eMMC, remove the microSD card, put the board into Maskrom mode and write the image with
-`rkdeveloptool wl 0 sdcard.img`.
+To flash the eMMC, unpack the release image (`xz -d radxa03w-sdcard.img.xz`), remove the microSD
+card, put the board into Maskrom mode and write the image with
+`rkdeveloptool wl 0 radxa03w-sdcard.img`.
 
 If the board boots from the eMMC, don't leave a microSD card with another aa-proxy image in the slot:
 both disks then have a `userdata` partition and the settings may be read from the wrong one.
