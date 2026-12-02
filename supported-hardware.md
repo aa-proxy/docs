@@ -66,6 +66,22 @@ Even though the board supports eMMC, at the moment only SD card booting is suppo
 | Power | Requires 5V/2A power adapter |
 | Dimensions | 65 mm × 30 mm |
 | AliExpress | https://www.aliexpress.com/item/1005007614734251.html |
+::: info eMMC boot
+The image can be written either to a microSD card or to the onboard eMMC; it boots from whichever
+disk it is on, and OTA updates (`.swu`) install on that same disk.
+
+To flash the eMMC, remove the microSD card, put the board into Maskrom mode and write the image with
+`rkdeveloptool wl 0 sdcard.img`.
+
+If the board boots from the eMMC, don't leave a microSD card with another aa-proxy image in the slot:
+both disks then have a `userdata` partition and the settings may be read from the wrong one.
+:::
+::: warning Full reflash required
+The release that adds eMMC boot changes how the boot and update partitions are found. Boards running
+an older image can't be updated to it over OTA (the update is refused with "a full reflash is
+required"): write the new image to the microSD card or the eMMC once, later updates work over OTA
+again.
+:::
 ::: details Current draw waveforms
 ![](images/scope/radxa1.png)
 
