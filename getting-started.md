@@ -76,3 +76,38 @@ Within the web interface, you can configure all settings available in `/etc/aa-p
 You can also **download logs** directly with a single click for troubleshooting or support purposes.
 
 ---
+
+## ⬆️ Updating the Firmware (OTA) {#updating-the-firmware-ota}
+
+You don't need to reflash the SD card for every new release. Most boards (Raspberry Pi, Orange Pi,
+Radxa, AAWireless) can be updated over the air with an update file (`.swu`). The update files are
+published on the [Releases page](https://github.com/aa-proxy/aa-proxy-rs/releases) next to the SD
+card images, one per board, e.g. `rpi02w.swu` or `radxa03w.swu`. Always use the file for your board.
+The MilkV DuoS has no update file yet, it has to be reflashed.
+
+The update is written to the second (inactive) system partition, and the device then restarts into
+it, so your settings in the `userdata` partition are kept.
+
+### Using the companion app
+
+The easiest way is the [companion app](companion-app#firmware-management), which can upload the
+update file to the device for you.
+
+### Manually, using the SWUpdate web interface
+
+If the update doesn't work from the app (or you don't use it), you can upload the file manually.
+The device runs the [SWUpdate](https://sbabic.github.io/swupdate/) web interface on port 8080:
+
+1. Connect to the device's Wi‑Fi network.
+2. Open [http://10.0.0.1:8080](http://10.0.0.1:8080) in a web browser.
+3. Select or drop the `.swu` file for your board and wait until the upload and the installation
+   are finished. Don't power off the device in the meantime.
+4. The device restarts into the updated system by itself.
+
+> [!WARNING]
+> Access to this interface works the same way as to the web interface described above
+> (port 80): it is **not reachable from the phone while Android Auto is running**. To upload the
+> file from your phone, disconnect from the Android Auto session first (see the options above), or
+> use a different device such as a laptop.
+
+---

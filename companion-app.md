@@ -69,6 +69,9 @@ The companion app can also:
 
 This simplifies maintenance and avoids manual flashing or update procedures.
 
+If the update doesn't work from the app, the same `.swu` file can be uploaded manually through the
+SWUpdate web interface on port 8080, see [Updating the Firmware (OTA)](getting-started#updating-the-firmware-ota).
+
 ## Plugins
 
 The application includes a system of separately installable plugins. Using these plugins, it is possible to create any screen that will later appear in the main Android Auto menu.
