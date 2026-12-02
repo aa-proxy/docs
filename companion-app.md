@@ -1,6 +1,6 @@
 # Companion app
 
-A companion Android application designed to extend and simplify the configuration of the aa-proxy project.
+A companion Android application designed to extend and simplify the configuration of the aa-proxy project. The app is open source: https://github.com/aa-proxy/companion-app
 
 The app provides an easy way to manage aa-proxy settings, configure EV routing support for Google Maps, monitor logs, update firmware, and access additional advanced features directly from your Android device.
 
@@ -98,9 +98,10 @@ The README describes the project structure, and the plugin can be built using th
 - Display injections for configuring additional virtual screens:
 ![Webserver preview](./images/companion/display_injection.png)
 
-## Why The App Is Not Public
+## Source Code
 
-Unfortunately, the application is currently not publicly available and the source code remains in a private aa-proxy Github organization repository for now.
+The companion app is open source. Its source code is available on GitHub:  
+https://github.com/aa-proxy/companion-app
 
 Most of the work was done by [@Deadknight](https://github.com/Deadknight), including reverse engineering large parts of the Android Auto APK itself. This went far beyond basic protocol inspection and involved deep analysis of formulas, internal logic, and behaviors discovered through extensive experimentation and research.
 
@@ -111,17 +112,13 @@ A large amount of effort also went into:
 - scraping and normalizing vehicle databases
 - integrating all of it into a working ecosystem
 
-For those reasons we currently prefer to keep the project private.
-
-Google-related concerns are also part of that decision.  
-We are slightly worried about potential changes that could break or completely block the functionality of the entire project, and we'd rather avoid attracting unnecessary attention for now.
-
 The goal of the project is not to bypass or harm the ecosystem, but rather to improve and extend functionality that Google itself either does not provide or cannot provide — all in the spirit of open-source experimentation and community-driven development.
 
-Maybe one day the companion app source code will become public.  
-For now, this setup works well enough for us.
+Bug reports and pull requests are welcome in the [companion-app repository](https://github.com/aa-proxy/companion-app).
 
-Additionally, we want to emphasize that the entire companion app is completely optional.
+## Optional
+
+We want to emphasize that the entire companion app is completely optional.
 
 If you do not want to use it — you do not have to.  
 It is not required for aa-proxy itself to function.
@@ -136,10 +133,15 @@ That said, there are a few features that cannot realistically be configured with
 
 ## Installation
 
-The companion application is distributed as an APK package and hosted on our server:
+The companion application is distributed as an APK package. Releases are published on GitHub:  
+https://github.com/aa-proxy/companion-app/releases
+
+The APK is also hosted on our server:
 
 🤖 Android Companion App  
 https://aap.opencharge.top/app-release-bootstrap.apk
+
+You can also build the app yourself from the [source code](https://github.com/aa-proxy/companion-app).
 
 Future updates should be available directly from inside the application and can be installed without reinstalling the APK manually.
 
