@@ -166,3 +166,32 @@ The cause can vary — hardware limits, interference, or phone performance.
 There’s no single solution — experiment with hardware, Wi‑Fi settings, and phone choice to minimize stuttering.
 
 ---
+
+## 🔒 Connection Fails in MITM Mode (Older Head Units)
+
+In MITM mode (`mitm = true`) aa-proxy-rs terminates the encrypted (TLS) connection to the head unit
+itself. By default it uses the **rustls** TLS library, which only implements modern cipher suites.
+Some older head units only offer older ones (e.g. `TLS_RSA_WITH_AES_128_CBC_SHA`), so the TLS
+handshake with them fails: the phone and the device connect, but Android Auto never starts on the car
+screen, or it keeps retrying. The same head unit may work fine with MITM mode off.
+
+If you have connection problems only with MITM mode on, try the **OpenSSL** backend, which still
+supports these older ciphers. Set it in the web interface or in `/etc/aa-proxy-rs/config.toml`:
+
+```toml
+tls_backend = "openssl"
+```
+
+and restart aa-proxy-rs (or reboot the device).
+
+For example, a 2020 Hyundai Kona on an AAWireless 1 (CS317) connected but never started Android Auto
+with releases 1.2 and 1.3 until the OpenSSL backend was enabled, see
+[aa-proxy-rs#144](https://github.com/aa-proxy/aa-proxy-rs/issues/144).
+
+::: info
+The OpenSSL backend is included in the release images. In a binary built without the
+`openssl-backend` cargo feature, `tls_backend = "openssl"` falls back to rustls with a warning in the
+log.
+:::
+
+---
