@@ -30,6 +30,7 @@ export default defineConfig({
           { text: 'FAQ', link: '/faq' },
           { text: 'Troubleshooting Guide', link: '/troubleshooting' },
           { text: 'Configuration options', link: '/config-options' },
+          { text: 'Head unit notes', link: '/head-units' },
           { text: 'EV Routing Features', link: '/ev' },
           { text: 'Web API Reference', link: '/api' },
         ]

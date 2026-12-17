@@ -122,6 +122,18 @@ This forces manual pairing (as during the first setup) — useful for verifying 
 
 ---
 
+## 🚗 Android Auto Keeps Loading: Pair the Phone With the Car's Bluetooth {#pair-with-car-bluetooth}
+
+Some head units also need the phone to be paired with the car's own Bluetooth (hands-free), not only
+with aa-proxy. Without it, the connection starts (in the log the TLS handshake and `AUTH_COMPLETE`
+succeed, the phone sends some data), but then the phone goes almost idle, the car stays on "loading"
+and the phone shows *Can't communicate with &lt;car's Bluetooth MAC&gt;*.
+
+Pair the phone with the car from the car's phone setup menu. The phone then stays paired with both the
+car and aa-proxy. Seen on a 2019 Honda CR-V, see [Head unit notes](/head-units#honda-cr-v-2019).
+
+---
+
 ## 🔄 Resetting the Phone’s Android Auto Connection State
 
 Sometimes Android Auto gets into a stuck state. To fully reset it:
@@ -167,7 +179,7 @@ There’s no single solution — experiment with hardware, Wi‑Fi settings, and
 
 ---
 
-## 🔒 Connection Fails in MITM Mode (Older Head Units)
+## 🔒 Connection Fails in MITM Mode (Older Head Units) {#connection-fails-in-mitm-mode}
 
 In MITM mode (`mitm = true`) aa-proxy-rs terminates the encrypted (TLS) connection to the head unit
 itself. By default it uses the **rustls** TLS library, which only implements modern cipher suites.

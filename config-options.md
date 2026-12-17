@@ -56,3 +56,22 @@ These values come from a community report. Try `bt_a2dp_sink_enabled` first with
 ### Troubleshooting
 - Check the log (`/var/log/aa-proxy-rs.log`) for `A2DP Sink SDP profile registered` – if you see `registration failed` instead, `bluetoothd` is probably not reachable over the system D-Bus.
 - After enabling the option, forget the **aa-proxy** device on the phone and pair again, so the phone refreshes the cached SDP records.
+
+## USB gadget options
+
+These advanced options change how aa-proxy-rs presents itself on the car's USB port. Keep the defaults
+unless your head unit needs them; [Head unit notes](/head-units) lists the cars that do, with the
+values that worked. The options apply after a restart of aa-proxy-rs.
+
+- `usb_gadget_accessory_start_wait_secs` (default `6`) and `usb_gadget_enable_wait_secs` (default
+  `5`): how long to wait for the head unit during the USB handshake, e.g. for a head unit that asks
+  the driver first, see [Head units that ask the driver first](/head-units#ask-the-driver-first).
+  Longer waits also make aa-proxy-rs wait that long before it retries when something goes wrong on the
+  USB side.
+- `usb_gadget_serial`, `usb_gadget_manufacturer`, `usb_gadget_product`, `usb_gadget_mtp_vendor_id` and
+  `usb_gadget_mtp_product_id`: present your phone's USB identity instead of the aa-proxy one, see
+  [Presenting the phone's USB identity](/head-units#usb-identity).
+- `usb_gadget_write_transfer_bytes` (default `0` = one 512-byte USB packet per transfer) can be set to
+  e.g. `16384` to send the video to the head unit in larger USB transfers, which needs fewer transfers
+  and less CPU. Not every USB device controller handles that well, so test it on your board, and go
+  back to `0` if the connection becomes unstable.
