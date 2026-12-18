@@ -74,8 +74,9 @@ Empty options keep the default identity (`aa-proxy`, the board's serial, `18d1:4
 product id only change the MTP stage of `legacy` mode; the accessory stage always uses the standard
 Android Auto ids. The options apply after a restart of aa-proxy-rs.
 
-Which of the values a car really checks is not known yet; the serial number is the most likely one.
-If you find out for your car, please report it.
+Which of the values a car checks differs between head units. The Honda CR-V 2019 only checks the
+MTP-stage ids (see [Honda CR-V 2019](#honda-cr-v-2019)); for other cars it is not known yet, so start
+with all of them. If you find out for your car, please report it.
 
 ---
 
@@ -127,31 +128,33 @@ Reported to work on a 2024 Volvo S60 with a Pixel.
 
 Reported on a Raspberry Pi 4 with a Pixel 9 Pro in
 [aa-proxy-rs#161](https://github.com/aa-proxy/aa-proxy-rs/issues/161). Wireless Android Auto works
-after three changes:
+after two changes:
 
-1. **Present the phone's USB identity** (all five `usb_gadget_*` options, with `legacy = true`), see
-   [Presenting the phone's USB identity](#usb-identity). Without it, the car enumerates the device but
-   never starts the Android Auto handshake (no `🔌 car AOA string` lines); the log shows
-   `MTP stage failed` and, after the fallback to the accessory gadget, `No USB accessory session
-   available` or `unexpected transfer stall`. With it, the car starts the handshake within about a
-   second. This is not an Android Automotive head unit, so other head units may need the phone's
-   identity too.
-2. **Longer USB wait**: `usb_gadget_enable_wait_secs = 30` (needs a version newer than 1.3.0, which
-   has the configurable USB waits). It is not known yet whether it is still needed once the identity
-   is set.
-3. **Pair the phone with the car's own Bluetooth** as well (from the car's phone setup menu), see
+1. **Present a Pixel's USB ids in the MTP stage** (`legacy = true` with
+   `usb_gadget_mtp_vendor_id = "18d1"` and `usb_gadget_mtp_product_id = "4ee7"`, see
+   [Presenting the phone's USB identity](#usb-identity)). The car decides on these ids only: with the
+   default `18d1:4ee1` it enumerates the device but never starts the Android Auto handshake (no
+   `🔌 car AOA string` lines); the log shows `MTP stage failed` and, after the fallback to the
+   accessory gadget, `No USB accessory session available` or `unexpected transfer stall`. The serial
+   number alone does not help, and the manufacturer, product and serial can stay at their defaults.
+   With `18d1:4ee7`, the car starts the handshake within a second. This is not an Android Automotive
+   head unit, so other head units may check the ids too.
+2. **Pair the phone with the car's own Bluetooth** as well (from the car's phone setup menu), see
    [Pair the phone with the car's Bluetooth](/troubleshooting#pair-with-car-bluetooth). The phone
    stays paired with both the car and aa-proxy.
 
+The default USB waits are enough. The `usb_gadget_mtp_*` options need a version newer than 1.3.0.
+
 ```toml
 legacy = true
-usb_gadget_enable_wait_secs = 30
-usb_gadget_serial = "<your phone's USB serial>"
-usb_gadget_manufacturer = "Google"
-usb_gadget_product = "Pixel 9 Pro"
 usb_gadget_mtp_vendor_id = "18d1"
 usb_gadget_mtp_product_id = "4ee7"  # Pixel with USB debugging on
 ```
+
+While connecting, the head unit shows "Connected device is not responding", "No connected devices",
+"Connected device is not responding" again and then "loading" before Android Auto comes up. This is
+normal: the first messages appear while aa-proxy-rs starts and connects the phone over Bluetooth and
+Wi-Fi, the second "not responding" during the switch from the MTP stage to Android Auto.
 
 ---
 
