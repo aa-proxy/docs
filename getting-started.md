@@ -50,6 +50,11 @@ From the next connection onward, Android Auto should launch automatically withou
 > Password: `password`  
 >
 > See below for instructions on connecting to the device’s Wi‑Fi network.
+>
+> A new Wi‑Fi password (`wpa_passphrase`) must be **8 to 63 printable ASCII characters** (letters,
+> digits, spaces and symbols; no accents or emoji). The web interface refuses other values. If
+> `config.toml` is edited by hand and the password is invalid, the default `aa-proxy` is used instead
+> and an error is logged, so the device stays reachable.
 
 ---
 
